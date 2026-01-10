@@ -40,6 +40,9 @@ class User
     #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'user_id', orphanRemoval: true)]
     private Collection $messages;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
     public function __construct()
     {
         $this->documents = new ArrayCollection();
@@ -165,6 +168,18 @@ class User
                 $message->setUserId(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
